@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kkm-data-mcp"
+version = "0.1.0"
+description = "MCP server for Ministry of Health Malaysia (KKM) open data: blood donations, organ pledges, public health facilities and hospital beds."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "azuriru3" }]
+keywords = ["mcp", "malaysia", "health", "open-data", "kkm"]
+dependencies = ["mcp>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/azuriru3/kkm-data-mcp"
+
+[project.scripts]
+kkm-data-mcp = "kkm_data_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kkm_data_mcp"]
+
+[tool.pytest.ini_options]
+markers = ["live: downloads real data from GitHub"]
+addopts = "-m 'not live'"
